@@ -72,6 +72,7 @@
   margin: 6px 0 18px 24px;
 }
 :is(.chennai-autumn, .chennai-spring) table[align]:has(iframe) { width: 43%; max-width: 360px; }
+.chennai-spring table[align]:has(iframe) { width: 60%; max-width: 520px; }
 :is(.chennai-autumn, .chennai-spring) table[align]:not(:has(iframe)):has(+ table[align]),
 :is(.chennai-autumn, .chennai-spring) table[align] + table[align]:not(:has(iframe)) {
   width: 26%;
@@ -112,6 +113,7 @@
     max-width: 480px;
     margin: 20px auto;
   }
+  .chennai-spring table[align]:has(iframe) { width: 100%; max-width: 720px; }
 }
 @media (max-width: 360px) {
   :is(.chennai-autumn-page, .chennai-spring-page) .header-inner { flex-wrap: wrap; padding-block: 14px; }

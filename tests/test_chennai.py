@@ -109,7 +109,7 @@ class ChennaiTests(unittest.TestCase):
             [frame.get("src") for frame in page.frames],
         )
 
-    def test_high_court_section_embeds_video(self):
+    def test_high_court_section_uses_playlist_without_duplicate_video(self):
         story = (ROOT / "chennai_2009.htm").read_text(encoding="utf-8")
         section = story.split('<a name="CHENNAI_HIGHCOURT"></a>', 1)[1].split(
             '<a name="CHENNAI_EPICENTER"></a>', 1
@@ -117,11 +117,12 @@ class ChennaiTests(unittest.TestCase):
         page = Page()
         page.feed(section)
         self.assertIn(
-            "https://www.youtube-nocookie.com/embed/o0JeBFRJWpA",
+            "https://www.youtube.com/embed/videoseries?list=PL0A62A1E5E2B2954F",
             [frame.get("src") for frame in page.frames],
         )
+        self.assertNotIn("https://www.youtube-nocookie.com/embed/o0JeBFRJWpA", page.urls)
 
-    def test_parthasarathy_temple_section_embeds_video(self):
+    def test_parthasarathy_temple_uses_playlist_without_duplicate_video(self):
         story = (ROOT / "chennai_2009.htm").read_text(encoding="utf-8")
         section = story.split('<a name="CHENNAI_PARTHASARATHY"></a>', 1)[1].split(
             '<a name="CHENNAI_MARKET"></a>', 1
@@ -129,9 +130,24 @@ class ChennaiTests(unittest.TestCase):
         page = Page()
         page.feed(section)
         self.assertIn(
-            "https://www.youtube-nocookie.com/embed/O_3SE_KS-I4",
+            "https://www.youtube-nocookie.com/embed/videoseries?list=PL31B92489E7AADCC8",
             [frame.get("src") for frame in page.frames],
         )
+        self.assertNotIn("https://www.youtube-nocookie.com/embed/O_3SE_KS-I4", page.urls)
+
+    def test_market_playlist_replaces_duplicate_individual_embeds(self):
+        story = (ROOT / "chennai_2009.htm").read_text(encoding="utf-8")
+        section = story.split('<a name="CHENNAI_MARKET"></a>', 1)[1].split(
+            '<a name="CHENNAI_BHARAT_ASSURANCE_BUILDING"></a>', 1
+        )[0]
+        page = Page()
+        page.feed(section)
+        self.assertIn(
+            "https://www.youtube-nocookie.com/embed/videoseries?list=PLAD88F1277B168D45",
+            [frame.get("src") for frame in page.frames],
+        )
+        for video in ("quaFKQ2OU1o", "dSgSwENFkss", "6kik0_ZvXDI"):
+            self.assertNotIn(f"https://www.youtube.com/embed/{video}", page.urls)
 
     def test_chennai_playlists_are_available_in_relevant_sections(self):
         story = (ROOT / "chennai_2009.htm").read_text(encoding="utf-8")
