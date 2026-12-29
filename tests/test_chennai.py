@@ -60,6 +60,15 @@ class ChennaiTests(unittest.TestCase):
         self.assertIn("dividing 3 bats among the young kids", story)
         self.assertIn("Finishing time: 1 hour 34 minutes (21 km)", story)
 
+    def test_spring_2009_uses_responsive_media_layout(self):
+        story = (ROOT / "chennai_2009.htm").read_text(encoding="utf-8")
+        self.assertIn('class="main chennai-article chennai-spring"', story)
+        section = story.split('<a name="CHENNAI_KALAKSHETRA"></a>', 1)[1].split(
+            '<a name="CHENNAI_THEOSOPHICAL_SOCIETY"></a>', 1
+        )[0]
+        self.assertIn("</iframe></td></tr></table>", section)
+        self.assertNotIn("</iframe>td>", section)
+
     def test_2008_diary_uses_existing_photo_and_replacement_videos(self):
         story = (ROOT / "chennai.htm").read_text(encoding="utf-8")
         page = Page()
