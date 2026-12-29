@@ -1,0 +1,127 @@
+input, button, select,p {
+	font-family: verdana,arial,sans-serif;
+	font-size:11px;
+}
+
+h2 {
+	font-family: verdana,arial,sans-serif;
+	font-size:14px;
+}
+
+table {  
+    table-layout: fixed;
+	font-family: verdana,arial,sans-serif;
+	font-size:11px;
+/*	color:#333333;*/
+	border-width: 1px;
+	border-color: #666666;
+	border-collapse: collapse;
+}
+
+.button {
+    cursor: pointer;
+	width: 200px;
+	text-align: left;
+}
+
+/* ----------------------------------------------------------------------------
+ | overzichttable
+ |
+ * --------------------------------------------------------------------------*/
+ /*dag van de week*/
+.overzichttable td:nth-child(1), th:nth-child(1) {
+	text-align: left;
+    -webkit-column-width: 20px;
+    -moz-column-width: 20px;
+    width: 20px;
+}
+/*datum*/
+.overzichttable td:nth-child(2), th:nth-child(2) {
+	text-align: left;
+    -webkit-column-width: 80px;
+    -moz-column-width: 80px;
+    width: 80px;
+}
+
+/*type*/
+.overzichttable td:nth-child(3), th:nth-child(3) {
+	text-align: center;
+    -webkit-column-width: 40px;
+    -moz-column-width: 40px;
+    width: 40px;
+}
+
+/*event*/
+.overzichttable td:nth-child(4), th:nth-child(4) {
+	text-align: center;
+    -webkit-column-width: 260x;
+    -moz-column-width: 260px;
+    width: 260px;
+}
+
+/*prov*/
+.overzichttable td:nth-child(5), th:nth-child(5) {
+	text-align: center;
+    -webkit-column-width: 40px;
+    -moz-column-width: 40px;
+    width: 40px;
+}
+
+/*locatie*/
+.overzichttable td:nth-child(6), th:nth-child(6) {
+	text-align: left;
+    -webkit-column-width: 160px;
+    -moz-column-width: 160px;
+    width: 160px;
+}
+
+/*afstand*/
+.overzichttable td:nth-child(7), th:nth-child(7) {
+	text-align: left;
+    -webkit-column-width: 120px;
+    -moz-column-width: 120px;
+    width: 120px;
+}
+
+/*fb*/
+.overzichttable td:nth-child(8), th:nth-child(8) {
+	text-align: center;
+    -webkit-column-width: 30px;
+    -moz-column-width: 30px;
+    width: 30px;
+}
+
+/*insta*/
+.overzichttable td:nth-child(9), th:nth-child(9) {
+	text-align: center;
+    -webkit-column-width: 30px;
+    -moz-column-width: 30px;
+    width: 30px;
+}
+
+/*you*/
+.overzichttable td:nth-child(10), th:nth-child(10) {
+	text-align: center;
+    -webkit-column-width: 30px;
+    -moz-column-width: 30px;
+    width: 30px;
+}
+
+/*twitter*/
+.overzichttable td:nth-child(11), th:nth-child(11) {
+	text-align: center;
+    -webkit-column-width: 30px;
+    -moz-column-width: 30px;
+    width: 30px;
+}
+
+.overzichttable tr:nth-child(even) {
+  background: lightblue;
+}
+
+
+.overzichttable th {
+  background: darkblue;
+  color: yellow;
+}
+

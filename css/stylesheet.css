@@ -1,0 +1,98 @@
+    body {
+      background-color:#EDEDED;
+      font-size: 62.5%;
+      font-family: Verdana, Arial, sans-serif;
+      color:#333333;
+      
+      text-align: center;
+    }
+
+    #tablebody {
+      font-size: 100%;
+      font-family: Verdana, Arial, sans-serif;
+      color:#333333;
+      margin-right: 1; 
+      margin-left: 1;
+      text-align: left;
+    }
+	
+    h2 {
+      font-size: 1.3em;
+      line-height: 1.5em;
+      color: #666;
+      border-bottom: 1px dotted #dddddd;   
+      margin: 30px auto auto auto;
+    }
+	
+	iframe[src*="strava"] {
+	  transform: scale(0.9) !important;
+      width: 90% !important;
+	  max-width: none !important;
+	  display: block;
+	  margin: auto;
+	  border: 2px solid #ccc;
+	  box-shadow: 2px 2px 10px rgba(0,0, 0, 0.2);
+	}
+	
+    iframe[src*="youtube"] {
+      width: 80% !important;
+	  max-width: none !important;
+	  display: block;
+	  margin: auto;
+	  border: 2px solid #ccc;
+	  box-shadow: 2px 2px 10px rgba(0,0, 0, 0.2);
+	}
+    /*Container - contains the whole website*/
+    #container {
+      background: #FFFFFF;
+      width: 1200px;
+      margin: 20px auto 20px auto;
+      font-size: 1.0em;
+      border: 1px solid #dddddd;
+
+      text-align: justify;
+    }
+
+    /*Header - Header details go in here*/
+    #header {
+      width: 100%;
+      background: #FFFFFF;
+      height: 300px;
+    }
+
+    /*Leftbox - This box appears on the left side of the website*/
+    #leftbox {
+	  width: 200px;
+      font-size: 1em;
+      line-height: 1.5em;
+      float: left;    
+      margin: 5px 0 5px 5px;
+      padding: 5px;	
+	  border: 1px solid #dddddd;
+    }
+
+    /*middlebox - this box appears on the right side of the website*/
+    #middlebox {
+      width: 963px;
+      float: left;
+      font-size: 1em;
+      line-height: 1.5em;
+      margin: 5px 0px 5px 5px;
+      padding: 5px;	
+      border: 1px solid #dddddd;
+    }
+
+
+    /*Footer - Appears at the bottom of your page*/
+    #footer {
+      clear: both;
+      font-size: 1em;
+      line-height: 1.5em;
+      margin: 5px;
+      padding: 5px;	
+    } 
+	
+
+
+
+

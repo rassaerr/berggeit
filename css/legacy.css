@@ -1,0 +1,111 @@
+:root {
+  --archive-ink: #1d3029;
+  --archive-green: #183c32;
+  --archive-paper: #f7f6f0;
+  --archive-line: #d3ddd2;
+}
+
+html { scroll-behavior: smooth; }
+body { background: var(--archive-paper); color: var(--archive-ink); font-family: "Segoe UI", Arial, sans-serif; line-height: 1.7; }
+a:focus-visible { outline: 3px solid #d7833b; outline-offset: 3px; }
+.archive-topbar { display: flex; justify-content: space-between; align-items: center; gap: 20px; min-height: 72px; padding: 14px max(24px, calc((100% - 1300px) / 2)); background: var(--archive-paper); }
+.archive-topbar a { color: var(--archive-green); font-size: 13px; font-weight: 700; text-decoration: none; }
+.archive-topbar a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.archive-topbar .archive-brand { font-size: 18px; font-weight: 800; letter-spacing: .08em; }
+.archive-brand span { color: #a76b3d; }
+.archive-topbar div { display: flex; gap: 24px; }
+.container { background: var(--archive-paper); }
+.container > header { overflow: hidden; max-height: 270px; background: var(--archive-green); }
+.container > header .header-media { display: block; width: 100%; max-height: 270px; object-fit: cover; }
+.container > .header { height: 190px; background: var(--archive-green); }
+.container > .header h1 { color: white; font-family: Georgia, serif; font-weight: 400; font-size: clamp(40px, 7vw, 76px); letter-spacing: -.03em; }
+.content { display: flex; flex-wrap: nowrap; justify-content: center; align-items: flex-start; gap: 54px; width: min(100% - 48px, 1300px); max-width: 1300px; margin: 0 auto; padding: 58px 0 90px; }
+.content .main { order: 1 !important; flex: 1 1 0; width: auto !important; min-width: 0; max-width: 850px; margin: 0; padding: 0; overflow: visible; background: transparent; }
+.content .sidebar { order: 2 !important; flex: 0 0 250px; width: 250px !important; margin: 0; padding: 24px; overflow: visible; background: #e9eee4; }
+.main * { margin-top: revert; margin-bottom: revert; }
+.main h2 { margin: 58px 0 20px; padding: 20px 0 0; border-top: 1px solid #b8c8b7; border-radius: 0; background: none; color: var(--archive-green); font-family: Georgia, serif; font-size: clamp(24px, 2.4vw, 34px); font-weight: 400; line-height: 1.22; text-align: left; scroll-margin-top: 24px; }
+.main h2:first-child { margin-top: 0; }
+.main h2 span { display: block; margin-top: 9px; color: #536b58; font-family: "Segoe UI", Arial, sans-serif; font-size: 13px; font-weight: 600; text-align: left; }
+.main h2 a { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+.main h2 a:hover { color: #547a5d; }
+.main p, .main li { font-size: 16px; line-height: 1.8; }
+.main p { margin: 18px 0; }
+.main img { max-width: 100%; height: auto; }
+.main iframe { max-width: 100% !important; border: 0 !important; box-shadow: none !important; transform: none !important; }
+.main iframe[src*="youtube"] {
+  width: min(100%, var(--video-width, 560px)) !important;
+  height: auto !important;
+  aspect-ratio: var(--video-ratio, 16 / 9);
+}
+.main iframe[src*="strava"] { width: 100% !important; }
+.main table { display: block; width: fit-content; max-width: 100%; overflow-x: auto; margin: 20px 0; border: 0; }
+.main th { background: #d9e8d8; color: var(--archive-ink); font-size: 14px; }
+.main td, .main th { padding: 9px 12px; }
+.main .image-container { justify-content: center; max-width: none; margin: 22px 0; }
+.main .image-container img { max-width: 100% !important; margin: 0 !important; }
+.main p > img, .main > img, .main div:not(.image-container):not(.archive-gallery) > img,
+.main .image-container:not(.archive-gallery) > img {
+  display: block;
+  max-width: min(100%, 640px) !important;
+  max-height: 620px;
+  height: auto !important;
+  margin: 22px auto !important;
+  object-fit: contain;
+}
+.main .archive-gallery {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 12px !important;
+  width: 100%;
+  margin: 22px 0;
+}
+.main .archive-gallery > a, .main .archive-gallery > img {
+  display: block;
+  width: 100% !important;
+  height: auto !important;
+  margin: 0 !important;
+}
+.main .archive-gallery > a > img {
+  display: block;
+  width: 100% !important;
+  max-width: 100% !important;
+  height: auto !important;
+  margin: 0 !important;
+}
+.archive-lightbox {
+  width: min(94vw, 1100px);
+  max-width: none;
+  max-height: 94vh;
+  padding: 18px;
+  border: 0;
+  background: #102a23;
+  color: white;
+  text-align: center;
+}
+.archive-lightbox::backdrop { background: rgb(0 0 0 / 85%); }
+.archive-lightbox button, .archive-lightbox a { color: white; }
+.archive-lightbox button { display: block; margin: 0 0 12px auto; padding: 8px 14px; border: 1px solid white; background: transparent; cursor: pointer; }
+.archive-lightbox button:focus-visible, .archive-lightbox a:focus-visible { outline: 3px solid #d7833b; outline-offset: 3px; }
+.archive-lightbox img { display: block; max-width: 100%; max-height: 75vh; width: auto; height: auto; margin: 0 auto 12px; object-fit: contain; }
+.sidebar h2 { margin: 0 0 14px; padding: 0; background: none; color: var(--archive-green); font-family: Georgia, serif; font-size: 25px; font-weight: 400; }
+.sidebar .archive, .sidebar .scroll-container { display: flex; flex-wrap: wrap; gap: 7px; width: 100%; max-width: 100%; overflow: visible; padding: 0; white-space: normal; }
+.sidebar a, .sidebar .scroll-container a { display: inline-block; flex: 0 0 auto; width: auto; margin: 0; padding: 8px 11px; border: 1px solid #c5d5c3 !important; border-radius: 0; background: #f7faf4 !important; color: var(--archive-green) !important; font-size: 13px; line-height: 1.3; text-decoration: none; transform: none !important; }
+.sidebar a:hover, .sidebar .scroll-container a:hover { background: var(--archive-green) !important; color: white !important; }
+.sidebar > a { margin-top: 12px; }
+footer { background: #102a23; color: #e9f0e5; }
+
+@media (max-width: 800px) {
+  .content { width: min(100% - 36px, 850px); flex-direction: column !important; gap: 60px; padding: 38px 0 64px; }
+  .content .main, .content .sidebar { width: 100% !important; }
+  .content .sidebar { flex: auto; padding: 20px; }
+  .container > header, .container > header .header-media { max-height: 200px; }
+  .archive-topbar { min-height: 62px; padding: 12px 18px; }
+  .archive-topbar div { gap: 16px; }
+}
+@media (max-width: 600px) {
+  .main .archive-gallery { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}

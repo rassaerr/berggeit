@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8" />
+  <title>IGN Topo25 – Sierra Cabrera</title>
+  <script src="https://cesium.com/downloads/cesiumjs/releases/1.114/Build/Cesium/Cesium.js"></script>
+  <link href="https://cesium.com/downloads/cesiumjs/releases/1.114/Build/Cesium/Widgets/widgets.css" rel="stylesheet" />
+  <style>
+    html, body, #cesiumContainer {
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      padding: 0;
+      overflow: hidden;
+    }
+  </style>
+</head>
+<body>
+  <div id="cesiumContainer"></div>
+
+  <script>
+    // ✅ Zet hier eventueel je eigen Cesium Ion token
+    Cesium.Ion.defaultAccessToken = ''; // Leeg laten = geen Ion-functies
+
+    const viewer = new Cesium.Viewer("cesiumContainer", {
+      imageryProvider: new Cesium.WebMapTileServiceImageryProvider({
+        url: "https://www.ign.es/wmts/mapa-raster",
+        layer: "MTN",
+        style: "default",
+        format: "image/jpeg",
+        tileMatrixSetID: "GoogleMapsCompatible",
+        maximumLevel: 18,
+        tilingScheme: new Cesium.WebMercatorTilingScheme(),
+        credit: "© Instituto Geográfico Nacional de España"
+      }),
+      terrain: undefined, // Terrain voorlopig uit om sneller te testen
+      baseLayerPicker: false,
+      animation: false,
+      timeline: false,
+      fullscreenButton: true
+    });
+
+    // 👁️ Grondkleur om gaten zichtbaar te maken waar geen imagery is
+    viewer.scene.globe.baseColor = Cesium.Color.DARKGRAY;
+
+    // 🎯 Vlieg naar Sierra Cabrera
+    viewer.camera.flyTo({
+      destination: Cesium.Cartesian3.fromDegrees(-1.883, 37.058, 3000),
+      orientation: {
+        heading: Cesium.Math.toRadians(0),
+        pitch: Cesium.Math.toRadians(-45),
+        roll: 0
+      }
+    });
+  </script>
+</body>
+</html>
+
