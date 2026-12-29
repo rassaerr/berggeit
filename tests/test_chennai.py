@@ -72,6 +72,14 @@ class ChennaiTests(unittest.TestCase):
         self.assertNotIn("/embed/m-hCuYjvw2I", frames)
         self.assertNotIn("/embed/NUXO8gjTom8", frames)
 
+    def test_2008_diary_remaining_entries_are_translated(self):
+        story = (ROOT / "chennai.htm").read_text(encoding="utf-8")
+        self.assertIn('<html lang="en">', story)
+        self.assertIn("Tuesday - a walk along the sea", story)
+        self.assertIn("Sunday excursion to", story)
+        self.assertIn("the turn-off to Fisherman's Cove is on the right", story)
+        self.assertIn("how best to help", story)
+
     def test_jai_ho_concert_embeds_playlist(self):
         story = (ROOT / "chennai_2009_2.htm").read_text(encoding="utf-8")
         section = story.split('<a name="CHENNAI_ARRAHMAN"></a>', 1)[1].split(
