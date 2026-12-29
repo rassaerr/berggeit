@@ -92,6 +92,22 @@ class ChennaiTests(unittest.TestCase):
             [frame.get("src") for frame in page.frames],
         )
 
+    def test_half_marathon_section_embeds_race_videos(self):
+        story = (ROOT / "chennai_2009_2.htm").read_text(encoding="utf-8")
+        section = story.split('<a name="CHENNAI_MARATHON_DAY"></a>', 1)[1].split(
+            '<a name="CHENNAI_EGMORE"></a>', 1
+        )[0]
+        page = Page()
+        page.feed(section)
+        self.assertIn(
+            "https://www.youtube-nocookie.com/embed/cM1FGUARmi0",
+            [frame.get("src") for frame in page.frames],
+        )
+        self.assertIn(
+            "https://www.youtube-nocookie.com/embed/uC5xqJlGrCY",
+            [frame.get("src") for frame in page.frames],
+        )
+
     def test_2008_diary_uses_existing_photo_and_replacement_videos(self):
         story = (ROOT / "chennai.htm").read_text(encoding="utf-8")
         page = Page()
