@@ -80,6 +80,18 @@ class ChennaiTests(unittest.TestCase):
         self.assertIn("</iframe></td></tr></table>", section)
         self.assertNotIn("</iframe>td>", section)
 
+    def test_ramakrishna_temple_section_embeds_video(self):
+        story = (ROOT / "chennai_2009.htm").read_text(encoding="utf-8")
+        section = story.split('<a name="CHENNAI_RAMAKRISHNA"></a>', 1)[1].split(
+            '<a name="CHENNAI_1000_LIGHTS"></a>', 1
+        )[0]
+        page = Page()
+        page.feed(section)
+        self.assertIn(
+            "https://www.youtube-nocookie.com/embed/iDnv0bUOO0g",
+            [frame.get("src") for frame in page.frames],
+        )
+
     def test_2008_diary_uses_existing_photo_and_replacement_videos(self):
         story = (ROOT / "chennai.htm").read_text(encoding="utf-8")
         page = Page()
