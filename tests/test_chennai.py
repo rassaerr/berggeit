@@ -44,8 +44,8 @@ class ChennaiTests(unittest.TestCase):
 
     def test_representative_corrections(self):
         story = (ROOT / "chennai.htm").read_text(encoding="utf-8")
-        self.assertIn("het ontbijt deugt niet", story)
-        self.assertIn("Gewoonten verschillen natuurlijk van persoon tot persoon", story)
+        self.assertIn("The breakfast isn't good either", story)
+        self.assertIn("customs vary from person to person and place to place", story)
         self.assertNotRegex(story, r"Indi[eë]rs kunnen niet zwemmen")
         self.assertNotIn("gehandicapten parias", story)
 
@@ -59,6 +59,18 @@ class ChennaiTests(unittest.TestCase):
         self.assertIn("Frederik starts the 2010 cycling season", story)
         self.assertIn("dividing 3 bats among the young kids", story)
         self.assertIn("Finishing time: 1 hour 34 minutes (21 km)", story)
+
+    def test_2008_diary_uses_existing_photo_and_replacement_videos(self):
+        story = (ROOT / "chennai.htm").read_text(encoding="utf-8")
+        page = Page()
+        page.feed(story)
+        self.assertIn("mamma4.JPG", page.urls)
+        self.assertTrue((ROOT / "mamma4.JPG").is_file())
+        frames = {urlsplit(frame["src"]).path for frame in page.frames}
+        self.assertIn("/embed/lAR9fuqaf8c", frames)
+        self.assertIn("/embed/EDwb9jOVRtU", frames)
+        self.assertNotIn("/embed/m-hCuYjvw2I", frames)
+        self.assertNotIn("/embed/NUXO8gjTom8", frames)
 
     def test_jai_ho_concert_embeds_playlist(self):
         story = (ROOT / "chennai_2009_2.htm").read_text(encoding="utf-8")
