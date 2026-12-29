@@ -43,8 +43,8 @@
     }
 
     status.textContent = matches.length
-      ? `${matches.length} ${matches.length === 1 ? 'verhaal gevonden' : 'verhalen gevonden'}`
-      : 'Geen verhalen gevonden. Probeer een andere zoekterm of categorie.';
+      ? `${matches.length} ${matches.length === 1 ? 'story found' : 'stories found'}`
+      : 'No stories found. Try another search term or category.';
     more.hidden = visible >= matches.length;
   }
 
@@ -59,12 +59,12 @@
         typeof story.url === 'string' &&
         typeof story.category === 'string' &&
         typeof story.year === 'number'
-      )) throw new Error('Ongeldig archiefbestand');
+      )) throw new Error('Invalid archive file');
       stories = data;
       render();
     } catch (error) {
-      console.error('Het archief kon niet worden geladen:', error);
-      status.textContent = 'Zoeken is nu niet beschikbaar. Blader hieronder per jaar.';
+      console.error('The archive could not be loaded:', error);
+      status.textContent = 'Search is currently unavailable. Browse by year below.';
       input.disabled = true;
       filters.forEach(button => { button.disabled = true; });
     }

@@ -1,9 +1,10 @@
-<html>
+<html lang="en-GB">
 
 <head>
+  <meta charset="utf-8">
   <title>Berggeit, trailrun and mountainbike adventures</title>
   <link rel="stylesheet" href="css/stylesheet.css" type="text/css" media="screen" />
-  <script type="text/javascript" src="js/bmi.js"></script> 
+  <script type="text/javascript" src="js/bmi.js"></script>
   <script type="text/javascript" src="js/kcal.js"></script>
   <script type="text/javascript" src="js/vetpercent.js"></script>
   <script type="text/javascript" src="js/vo2max.js"></script>
@@ -23,15 +24,15 @@
 <div id="middlebox">
 
 <a name="BERGGEIT_2010___VO2MAX"></a>
-<h2>RUN - Schatting van je maximale zuurstofopnamevermogen (VO2max)</a>.</h2>
+<h2>RUN - Estimate your maximum oxygen uptake (VO2max)</a>.</h2>
 <table id="tablebody" align="center"><tr><td><img border="0" src="vo2max.jpg"></td>
 <td><p align="center"><form method=post name=data4>
-  <table title="Schatting van je VO2max" id="tablebody" bgcolor="#dddddd">
+  <table title="Estimate your VO2max" id="tablebody" bgcolor="#dddddd">
      <tr>
-       <th align="center" colspan="2"><h3>Schatting van je VO2max</h3></th>
+       <th align="center" colspan="2"><h3>Estimate your VO2max</h3></th>
      </tr>
      <tr>
-        <td>Afstand:</td>
+        <td>Distance:</td>
         <td><select name="distance">
                <option value=0> 3 km</option>
                <option value=1> 5 km</option>
@@ -40,120 +41,118 @@
 	</td>
      </tr>
      <tr>
-        <td>Eindtijd:</td>
-        <td><input maxlength=2 name=time_hrs size=2> hr 
+        <td>Finishing time:</td>
+        <td><input maxlength=2 name=time_hrs size=2> hr
             <input maxlength=2 name=time_min size=2> min
             <input maxlength=2 name=time_sec size=2> sec </td>
      </tr>
      <tr>
-        <td><input onclick="compute_vo2max(this.form)" type=button value="Bereken VO2max">
-            <input onclick="clear_vo2max(this.form)"   type=button value="Wis"></td>
+        <td><input onclick="compute_vo2max(this.form)" type=button value="Calculate VO2max">
+            <input onclick="clear_vo2max(this.form)"   type=button value="Clear"></td>
      </tr>
      <tr>
-	 <td>Je VO2max:</td>
-	 <td><input maxLength=3 name=vo2max size=3> ml/kg/min</td> 
-     </tr>      
+	 <td>Your VO2max:</td>
+	 <td><input maxLength=3 name=vo2max size=3> ml/kg/min</td>
+     </tr>
      </tr>
    </table>
 </form>
 </td></tr></table>
-<p>Schatting van je VO2max doe je best gebruikmakend van je prestaties op korte afstanden (3 of 5 km).
+<p>Estimate your VO2max using your performance over a short distance (3 or 5 km).
 
 
 <a name="BERGGEIT_2010___VETPERCENTAGE"></a>
-<h2>RUN - Schatting van je vetpercentage</h2>
-<p>Je kan je vetpercentage schatten aan de hand van geslacht, gewicht, lengte en polsomvang.
-De polsomvang (links of rechts, maakt niet uit) bepaald of je tenger of zwaar gebouwd bent.
+<h2>RUN - Estimate your body fat percentage</h2>
+<p>You can estimate your body fat percentage using sex, weight, height and wrist circumference.
+The wrist circumference (left or right) is used to estimate your build.
 <table id="tablebody" align="left"><tr><td><img border="0" src="vetpercent.jpg"></td>
 <td><p align="center"><form method=post name=data3>
-  <table title="Schatting van je vetpercentage" id="tablebody" bgcolor="#dddddd">
+  <table title="Estimate your body fat percentage" id="tablebody" bgcolor="#dddddd">
      <tr>
-       <th align="center" colspan="2"><h3>Schatting van je vetpercentage</h3></th>
+       <th align="center" colspan="2"><h3>Estimate your body fat percentage</h3></th>
      </tr>
      <tr>
-        <td>Lengte:</td>
-        <td><input maxlength=1 name=height_m  size=1> meter 
+        <td>Height:</td>
+        <td><input maxlength=1 name=height_m  size=1> metres
             <input maxlength=3 name=height_cm size=3> cm </td>
      </tr>
       <tr>
-        <td>Gewicht:</td>
+        <td>Weight:</td>
 	<td><input maxlength=3 name=weight_kg size=3> kg </td>
-     </tr>  
+     </tr>
      <tr>
-        <td>Polsomvang:</td>
+        <td>Wrist circumference:</td>
 	<td><input maxlength=4 name=pols_cm size=4> cm </td>
      </tr>
         <tr>
-        <td>Man/Vrouw:</td>
-        <td><input type="radio" name=sex value="vrouw"> V <input type="radio" name=sex value="man" checked> M </td>
+        <td>Male/Female:</td>
+        <td><input type="radio" name=sex value="vrouw"> F <input type="radio" name=sex value="man" checked> M </td>
      </tr>
      <tr>
-        <td><input onclick="compute_vetpercent(this.form)" type=button value="Bereken vetpercentage">
-            <input onclick="clear_vetpercent(this.form)"   type=button value="Wis"></td>
+        <td><input onclick="compute_vetpercent(this.form)" type=button value="Calculate body fat percentage">
+            <input onclick="clear_vetpercent(this.form)"   type=button value="Clear"></td>
      </tr>
      <tr>
-	 <td>Schatting van je vetpercentage:</td>
-	 <td><input maxLength=3 name=vet_percent size=3> % </td>       
+	 <td>Estimated body fat percentage:</td>
+	 <td><input maxLength=3 name=vet_percent size=3> % </td>
      </tr>
      <tr>
-	 <td>Gewicht van je vetweefsel:</td>
-	 <td><input maxLength=3 name=gewicht_vet size=3> kg</td>     
-     </tr> 
+	 <td>Weight of fat tissue:</td>
+	 <td><input maxLength=3 name=gewicht_vet size=3> kg</td>
+     </tr>
      <tr>
-	 <td>Gewicht van je spieren:</td>
-	 <td><input maxLength=3 name=gewicht_spieren size=3> kg</td>    
-     </tr>       
+	 <td>Weight of muscle:</td>
+	 <td><input maxLength=3 name=gewicht_spieren size=3> kg</td>
+     </tr>
      <tr>
-	 <td>Gewicht dij, bil en onderbeenspieren:</td>
-	 <td><input maxLength=3 name=gewicht_onderste_spieren size=3> kg</td>   
-     </tr>    
+	 <td>Weight of thigh, gluteal and lower-leg muscles:</td>
+	 <td><input maxLength=3 name=gewicht_onderste_spieren size=3> kg</td>
+     </tr>
      <tr>
-	 <td>Vet(zuur) reserve in je vetweefsel:</td>
-         <td><input maxLength=6 name=energie_vet size=6> gram</td>       
-     </tr>         
+	 <td>Fatty acid reserves in fat tissue:</td>
+         <td><input maxLength=6 name=energie_vet size=6> grams</td>
+     </tr>
      <tr>
-	 <td>Vet(zuur) reserve in je spieren:</td>
-         <td><input maxLength=6 name=energie_spieren size=6> gram</td>       
-     </tr>    
+         <td>Fatty acid reserves in muscle:</td>
+         <td><input maxLength=6 name=energie_spieren size=6> grams</td>
+     </tr>
      <tr>
-	 <td>Vet(zuur) reserve in je dij, bil en onderbeenspieren:</td>
-	 <td><input maxLength=6 name=energie_onderste_spieren size=6> gram</td>    
+	 <td>Fatty acid reserves in thigh, gluteal and lower-leg muscles:</td>
+	 <td><input maxLength=6 name=energie_onderste_spieren size=6> grams</td>
     </tr>
    </table>
 </form>
 </td></tr></table>
 
-<p>Tijdens het lopen verbruik je een hoeveelheid vetzuren. De helft hiervan is afkomstig uit je vetweefsel,
-de andere helft is afkomstig van je dij-, bil- en onderbeen-spieren.
-<p>Deze vetzuur voorraad in je onderste spieren is voldoende voor minstens 1 marathon (Reken na met Energie Calculator op deze pagina).
-<p align="center"><table id="tablebody"><tr bgcolor="#dddddd"><td>Conclusie: je prestatie wordt niet echt bepaald door je vetzuur-reserves</td></tr></table></p>
-Het is wel nodig om deze voorraad zo optimaal mogelijk te benutten, zodat we onze (veel kleinere) glucose voorraad sparen.
+<p>While running, you use fatty acids from fat tissue and muscles.
+<p>This historical calculator uses simplified assumptions about energy reserves and is not medical advice.
+<p align="center"><table id="tablebody"><tr bgcolor="#dddddd"><td>Estimates do not replace personalised advice.</td></tr></table></p>
 
 <p align="center"><table id="tablebody" bgcolor="#dddddd" width="258" height="85" border="1" cellpadding="0" cellspacing="0">
   <tbody>
      <tr>
-       <td colspan="3" valign="top"><p align="center">Vetpercentage</p></td>
+       <td colspan="3" valign="top"><p align="center">Body fat percentage</p></td>
     </tr>
     <tr>
-       <td valign="top" width="75"><p align="center">Leeftijd</p></td>
+       <td valign="top" width="75"><p align="center">Age</p></td>
 
-              <td valign="top" width="88"><p align="center">Man</p></td>
-                 <td valign="top" width="87"><p align="center">Vrouw</p></td>
+              <td valign="top" width="88"><p align="center">Male</p></td>
+                 <td valign="top" width="87"><p align="center">Female</p></td>
                </tr>
                <tr>
-                 <td valign="top" width="75"><p align="center">17 - 29 jaar</p></td>
+                 <td valign="top" width="75"><p align="center">17 - 29 years</p></td>
                  <td valign="top" width="88"><p align="center">15 %</p></td>
                  <td valign="top" width="87"><p align="center">25 % </p></td>
 
                </tr>
                <tr>
-                 <td valign="top" width="75"><p align="center">30 - 39  jaar</p></td>
+                 <td valign="top" width="75"><p align="center">30 - 39 years</p></td>
                  <td valign="top" width="88"><p align="center">17 %</p></td>
                  <td valign="top" width="87"><p align="center">27 % </p></td>
                </tr>
                <tr>
 
-                 <td valign="top" width="75"><p align="center">&gt; 40  jaar</p></td>
+                 <td valign="top" width="75"><p align="center">&gt; 40 years</p></td>
                  <td valign="top" width="88"><p align="center">20 % </p></td>
                  <td valign="top" width="87"><p align="center">30 %</p></td>
                </tr>
@@ -161,99 +160,91 @@ Het is wel nodig om deze voorraad zo optimaal mogelijk te benutten, zodat we onz
            </table>
 
 <a name="BERGGEIT_2010___CALCULATOR_KCAL"></a>
-<h2>RUN - Energie calculator voor hardlopers</a>.</h2>
+<h2>RUN - Energy calculator for runners</a>.</h2>
 <table align="right"><tr><td><img border="0" src="kcal.jpg"></td></tr></table>
-<p>Tijdens het lopen verbruik je een bepaalde hoeveelheid energie. Dit verbruik is uit te 
-rekenen in kilocalorieen (Kcal). Je energieverbruik is een functie van volgende 5 factoren: 
+<p>Running uses energy, which can be estimated in kilocalories (kcal). Energy use depends on factors including:
 <ul>
-  <li>de afstand die je loopt 
-  <li>je gewicht 
-  <li>je snelheid 
-  <li>de efficientie waarmee je loopt
-  <li>parkoers/weersomstandigheden
-</ul> 
+  <li>the distance you run
+  <li>your weight
+  <li>your speed
+  <li>your running efficiency
+  <li>the terrain and weather
+</ul>
 
 <p align="center"><form method=post name=data2>
-  <table title="Energie calculator [Kcal] voor hardlopers" id="tablebody" bgcolor="#dddddd">
+  <table title="Energy calculator [kcal] for runners" id="tablebody" bgcolor="#dddddd">
      <tr>
-       <th align="center" colspan="2"><h3>Energie calculator [Kcal] voor hardlopers</h3></th>
+       <th align="center" colspan="2"><h3>Energy calculator [kcal] for runners</h3></th>
      </tr>
      <tr>
-        <td>Afstand:</td>
+        <td>Distance:</td>
 	<td><input maxlength=4 name=distance_km size=4> km </td>
      </tr>
      <tr>
-        <td>Eindtijd:</td>
-        <td><input maxlength=2 name=time_hrs size=2> hr 
+        <td>Finishing time:</td>
+        <td><input maxlength=2 name=time_hrs size=2> hr
             <input maxlength=2 name=time_min size=2> min </td>
      </tr>
      <tr>
-        <td>Gewicht:</td>
+        <td>Weight:</td>
 	<td><input maxlength=3 name=weight_kg size=3> kg </td>
      </tr>
      <tr>
-        <td><input onclick="compute_energy(this.form)" type=button value="Bereken energie-verbruik">
-            <input onclick="clear_energy(this.form)"   type=button value="Wis"></td>
+        <td><input onclick="compute_energy(this.form)" type=button value="Calculate energy use">
+            <input onclick="clear_energy(this.form)"   type=button value="Clear"></td>
      </tr>
      <tr>
-	 <td>Je totaal verbruik:</td>
-	 <td><input maxLength=3 name=energy_kcal size=3> Kcal</td>       
+	 <td>Total energy use:</td>
+	 <td><input maxLength=3 name=energy_kcal size=3> Kcal</td>
      <tr>
-	 <td>Je vet(zuur) verbruik:</td>
+	 <td>Estimated fatty acid use:</td>
 	 <td><input maxLength=4 name=vet_percent size=4> % <br>
-             <input maxLength=4 name=vet_g    size=4> gram</td> 
+             <input maxLength=4 name=vet_g    size=4> grams</td>
      </tr>
 
      </tr>
    </table>
 </form>
 
-<p>Bij een looptijd van 38 minuten bestaat uw energie-verbruik voor 11% uit vet. Loop je 180 minuten, dan bestaat uw 
-energie-verbruik voor 43% uit vet (t.o.v. totale energie-verbruik).
-<p>Hardlopen is een van de meest energie-verslindende bezigheden. Je energie-verbruik tijdens een marathon is te vergelijken
-met het energieverbruik van iemand die een ganse dag actief is (~3000 Kcal).
-<p>Je loop-prestaties verbeter je door je totale energieverbruik  te verminderen. Dit doe je door training, verbeteren van je 
-loopstijl en verminderen van je lichaamsgewicht.
+<p>These figures are estimates based on the historical calculator's assumptions; actual energy use varies.
 
 <a name="BERGGEIT_2010___BMI_CALCULATOR"></a>
-<h2>RUN - Body Mass Index Calcalator</h2>
+<h2>RUN - Body Mass Index Calculator</h2>
 <table align="right"><tr><td><img border="0" src="bmi.jpg"></td></tr></table>
-<p>De Body Mass Index (BMI) is een index die de verhouding weergeeft tussen je lichaamsgewicht en je lengte.
+<p>Body mass index (BMI) relates your weight to your height.
 
 
 <p align="center"><form method=post name=data>
-  <table title="Body Mass Index Calculator" align="center" id="tablebody" bgcolor="#dddddd">     
+  <table title="Body Mass Index Calculator" align="center" id="tablebody" bgcolor="#dddddd">
       <tr>
         <th align="center" colspan="2"><h3>Body Mass Index Calculator</h3></th>
       </tr>
       <tr>
-        <td>Lengte:</td>
-        <td><input maxlength=1 name=height_meters size=1> meter 
+        <td>Height:</td>
+        <td><input maxlength=1 name=height_meters size=1> metres
             <input maxlength=3 name=height_cms    size=3> cm </td>
      </tr>
      <tr>
-        <td>Gewicht:</td>
+        <td>Weight:</td>
 	<td><input maxlength=4 name=weight_kgs size=4> kg </td>
      </tr>
      <tr>
-        <td><input onclick="compute(this.form)" type=button value="Bereken BMI">
-            <input onclick="clearvalues(this.form)" type=button value="Wis"></td>
+        <td><input onclick="compute(this.form)" type=button value="Calculate BMI">
+            <input onclick="clearvalues(this.form)" type=button value="Clear"></td>
      </tr>
      <tr>
-	 <td>Je BMI:</td>
+	 <td>Your BMI:</td>
 	 <td><input maxLength=256 name=bmi size=7> kg/m2
          <br>
-	 <textarea name=expl rows=5 cols=29></textarea></td>         
-     </tr>     
+	 <textarea name=expl rows=5 cols=29></textarea></td>
+     </tr>
      <tr>
-	 <td>Je maxium (gezond) gewicht:</td>
-	 <td><input maxlength=3 name=max_kgs size=5> kg </td>  
+	 <td>Estimated maximum weight for BMI 25:</td>
+	 <td><input maxlength=3 name=max_kgs size=5> kg </td>
      </tr>
    </table>
 </form>
-Voor sporters is het belangrijk te weten dat als je goed ontwikkelde spieren hebt, het kan voorkomen dat je in de categorie 
-van overgewicht valt, ondanks dat je een gezonde lichaamsvorm hebt met weinig vetmassa. Dan is je "overgewicht" te wijten aan 
-spierhypertrofie. Uit medisch standpunt wordt hier je BMI niet aanzien als overgewicht.
+BMI does not distinguish between muscle and fat, so it may be less useful for people with a muscular build.
 
 </div>
 
@@ -263,4 +254,4 @@ spierhypertrofie. Uit medisch standpunt wordt hier je BMI niet aanzien als overg
 </div>
 </body>
 
-<html>                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         
+<html>

@@ -42,7 +42,7 @@ document.write("  <a href='1990.htm'  >1990</a> &nbsp");
 document.write("  <a href='1989.htm'  >1989</a> &nbsp");
 document.write("  <a href='1988.htm'  >1988</a> &nbsp");
 
-document.write("<h2>Routeplanners</h2>");
+document.write("<h2>Route planners</h2>");
 document.write("      <a target='_blank' href='https://www.youtube.com/watch?v=NmBMCs-A4Zs'>Strava Routes</a>");
 document.write("  <br><a target='_blank' href='https://gpx.studio/'>GPX Studio</a>");
 document.write("  <br><a target='_blank' href='https://climbfinder.com/'>Climbfinder</a>");
@@ -59,10 +59,10 @@ document.write("  <br><a target='_blank' href='https://www.routeyou.com/en'>Rout
 document.write("  <br><a target='_blank' href='https://www.trainingpeaks.com/'>TrainingPeaks</a>");
 
 document.write("<h2>Calculators</h2>");
-document.write("  <a target='_blank' href='calculators.htm#BERGGEIT_2010___VO2MAX'>Schatting VO2max</a><br>");
-document.write("  <a target='_blank' href='calculators.htm#BERGGEIT_2010___VETPERCENTAGE'>Schatting %vet</a><br>");
-document.write("  <a target='_blank' href='calculators.htm#BERGGEIT_2010___CALCULATOR_KCAL'>Energieverbruik</a><br>");
-document.write("  <a target='_blank' href='calculators.htm#BERGGEIT_2010___BMI_CALCULATOR'>Schatting BMI</a><br>");
+document.write("  <a target='_blank' href='calculators.htm#BERGGEIT_2010___VO2MAX'>VO2max estimate</a><br>");
+document.write("  <a target='_blank' href='calculators.htm#BERGGEIT_2010___VETPERCENTAGE'>Body fat estimate</a><br>");
+document.write("  <a target='_blank' href='calculators.htm#BERGGEIT_2010___CALCULATOR_KCAL'>Energy use</a><br>");
+document.write("  <a target='_blank' href='calculators.htm#BERGGEIT_2010___BMI_CALCULATOR'>BMI estimate</a><br>");
 
 document.write("<h2>Running</h2>");
 document.write("      <a target='_blank' href='http://www.challenge-delhalle.be/'>Challenge Delhalle</a>");
@@ -91,8 +91,8 @@ document.write("  <br><a target='_blank' href='https://www.youtube.com/watch?v=F
 document.write("  <br><a target='_blank' href='https://www.youtube.com/watch?v=3PSJtZr9H6k&list=PLE8hyoW0jM75cJShWFEmMWjh5tnj9dtZr&index=13'>10.Trail Planning</a>");
 
 document.write("<h2>Bicycle Training</h2>");
-document.write("  <br><a target='_blank' href='http://www.supportinglivestrong.nl/supportinglivestrong/wp-content/uploads/2014/04/LIVESTRONG-Trainingsschema-Rust-en-herstel.pdf'>Rust&herstel training</a>");
+document.write("  <br><a target='_blank' href='http://www.supportinglivestrong.nl/supportinglivestrong/wp-content/uploads/2014/04/LIVESTRONG-Trainingsschema-Rust-en-herstel.pdf'>Rest and recovery training</a>");
 document.write("  <br><a target='_blank' href='http://www.supportinglivestrong.nl/supportinglivestrong/wp-content/uploads/2014/04/LIVESTRONG-Trainingsschema-Wintertraining.pdf'>Winter training</a>");
-document.write("  <br><a target='_blank' href='http://www.supportinglivestrong.nl/supportinglivestrong/wp-content/uploads/2014/04/LIVESTRONG-Trainingsschema-wedstrijd-Mountainbike-training.pdf'>Wedstrijd training</a>");
+document.write("  <br><a target='_blank' href='http://www.supportinglivestrong.nl/supportinglivestrong/wp-content/uploads/2014/04/LIVESTRONG-Trainingsschema-wedstrijd-Mountainbike-training.pdf'>Race training</a>");
 document.write("  <br><a target='_blank' href='rosier.htm'>Rosier Test, Spa(B)</a>");
 

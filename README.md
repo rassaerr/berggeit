@@ -2,6 +2,9 @@
 
 Een statische website met verhalen over fietsen, lopen, bergen en reizen. De oorspronkelijke jaarpagina's blijven op hun bestaande adressen beschikbaar. De voormalige homepage met verhalen uit 2025 staat nu op `verhalen-2025.html`; de oorspronkelijke planning staat nog steeds op `2025.html`.
 
+De homepage en de navigatie zijn in Brits Engels. De verhalen en hun titels
+blijven in de oorspronkelijke taal; de zoekfunctie doorzoekt die originele titels.
+
 ## Lokaal bekijken
 
 Start vanuit deze map een lokale webserver:

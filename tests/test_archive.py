@@ -60,6 +60,8 @@ class ArchiveTests(unittest.TestCase):
         self.assertIn('id="verhaal-2000-002"', prepared)
         self.assertIn('<h2 id=legacy>Fourth</h2>', prepared)
         self.assertEqual(prepared.count('src="js/archive-media.js"'), 1)
+        self.assertIn('aria-label="Main navigation"', prepared)
+        self.assertIn('href="index.html#verhalen">Stories</a>', prepared)
         self.assertEqual(prepared, archive.prepare_page(prepared, 2000))
 
     def test_preparation_rejects_conflicting_or_malformed_heading_ids(self):
@@ -106,6 +108,27 @@ class ArchiveTests(unittest.TestCase):
             )
             self.assertIn(f'href="{filename}"', home)
             self.assertTrue((ROOT / filename).is_file())
+
+    def test_home_and_archive_navigation_use_english(self):
+        home = (ROOT / "index.html").read_text(encoding="utf-8")
+        self.assertIn('<html lang="en-GB">', home)
+        self.assertIn("Search the stories", home)
+        self.assertIn("Story titles remain in their original language", home)
+        self.assertIn("34 kilometres", home)
+        for year, path in archive.page_paths():
+            with self.subTest(page=path.name):
+                page = path.read_text(encoding="utf-8")
+                self.assertIn(archive.TOPBAR.strip(), page)
+                self.assertNotIn("YouTube-video uit het Berggeit-archief", page)
+                self.assertNotIn("Bekijk de video op YouTube", page)
+
+    def test_calculators_keep_existing_controls_in_english(self):
+        page = (ROOT / "calculators.htm").read_text(encoding="utf-8")
+        self.assertIn('<html lang="en-GB">', page)
+        for action in ("compute_vo2max", "compute_vetpercent", "compute_energy", "compute"):
+            self.assertIn(f'onclick="{action}(this.form)"', page)
+        self.assertIn('value="Calculate BMI"', page)
+        self.assertIn('name=sex value="vrouw"> F', page)
 
     def test_homepage_local_links_and_fragments_exist(self):
         home = ROOT / "index.html"

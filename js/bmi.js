@@ -132,24 +132,24 @@ function compute()
 
 	if (h <= 1.22) 
         {
-	   alert(dispnum(h)+" Meter lijkt te weinig\n");
+	   alert(dispnum(h)+" metres seems too short\n");
 	}
 
 	if (h >= 2.13) 
         {
-	    alert(dispnum(h)+" Meter lijkt te veel\n");
+	    alert(dispnum(h)+" metres seems too tall\n");
 	}
 
 	w = parseFloat(document.data.weight_kgs.value);
 
 	if (w <= 25) 
         {
-	   alert(dispnum(w)+" Kg? Dat is te licht\n");
+	   alert(dispnum(w)+" kg seems too light\n");
 	}
 
 	if (w >= 227) 
         {
-	   alert(dispnum(w)+" Kg? Dat is te zwaar\n");
+	   alert(dispnum(w)+" kg seems too heavy\n");
 	}
 
 	bmi = w / (h*h);
@@ -159,13 +159,13 @@ function compute()
            document.data.bmi.value = dispnum(bmi);
 
            if (bmi < 20 )
-	  	document.data.expl.value = "Te mager - Het is nodig dat je gewicht wint. Hoe lager je BMI, hoe groter je gezondheidsrisico";
+		document.data.expl.value = "Below the BMI range used by this calculator. BMI alone does not assess health; speak to a healthcare professional for advice.";
 	   if (bmi >= 20 && bmi <= 25 )
-		document.data.expl.value = "Goed - Dat is een gezonde gewichtsmarge, hou het zo!";
+		document.data.expl.value = "Within the BMI range used by this calculator. BMI alone does not assess health.";
 	   if (bmi > 25 && bmi <= 30 )
-		document.data.expl.value = "Te zwaar - Zorg dat je gewicht niet toeneemt (Je loopt een verhoogd gezondheidsrisico)";
+		document.data.expl.value = "Above the BMI range used by this calculator. BMI alone does not assess health; speak to a healthcare professional for advice.";
 	   if (bmi > 30 )
-		document.data.expl.value = "Obees - Belangrijk dat je gewicht kwijtraakt (Je loopt een ernstig gezondheidsrisico)";
+		document.data.expl.value = "Well above the BMI range used by this calculator. BMI alone does not assess health; speak to a healthcare professional for advice.";
            
            max_kgs = 25*h*h;
            document.data.max_kgs.value = dispnum(max_kgs);          
@@ -179,7 +179,7 @@ function checkHeight(input)
    {
       if (isNaN(input.height.value)) 
       {
-	 alert("Gelieve een lengte in centimeter in te vullen.");
+	 alert("Please enter a height in centimetres.");
 	 input.height.value = "";
 	 input.height.focus();
       }
@@ -192,7 +192,7 @@ function checkWeight(input)
    {
       if (isNaN(input.weight.value)) 
       {
-	 alert("Gelieve een gewicht in kg in te vullen.");
+	 alert("Please enter a weight in kg.");
 	 input.weight.value = "";
 	 input.weight.focus();
       }
@@ -213,12 +213,12 @@ function calcBMI(input)
         {
 	   if (isNaN(input.height.value)) 
            {
-	      alert("Gelieve een lengte in cm in te vullen.");
+	      alert("Please enter a height in cm.");
               input.height.focus();
 	   } 
 	   if (isNaN(input.weight.value)) 
            {
-              alert("Gelieve een gewicht in kg in te vullen.");
+              alert("Please enter a weight in kg.");
 	      input.weight.focus();
            }
 	   
@@ -252,12 +252,12 @@ function calcBMI(input)
 		 
 	      } else 
               {
-		 alert("Gelieve een leeftijd in te vullen.");
+		 alert("Please enter an age.");
 		 input.age.focus();
 	      }
 	  } else 
           {
-	     alert("Gelieve het geslacht in te vullen.");
+	     alert("Please select a sex.");
 	     input.gender.focus();
 	  }		
 	}

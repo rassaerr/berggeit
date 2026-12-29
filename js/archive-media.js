@@ -80,8 +80,9 @@
   const dialog = document.createElement("dialog");
   if (typeof dialog.showModal !== "function") return;
   dialog.className = "archive-lightbox";
-  dialog.setAttribute("aria-label", "Foto bekijken");
-  dialog.innerHTML = '<button type="button" aria-label="Foto sluiten">Sluiten ×</button><img alt=""><a>Open oorspronkelijke foto</a>';
+  dialog.lang = "en-GB";
+  dialog.setAttribute("aria-label", "View photo");
+  dialog.innerHTML = '<button type="button" aria-label="Close photo">Close ×</button><img alt=""><a>Open original photo</a>';
   document.body.append(dialog);
   const close = dialog.querySelector("button");
   const fullImage = dialog.querySelector("img");
@@ -94,14 +95,15 @@
   main.querySelectorAll(".archive-gallery > img").forEach((image) => {
     const link = document.createElement("a");
     link.href = image.getAttribute("src");
-    link.setAttribute("aria-label", image.alt ? `Bekijk foto: ${image.alt}` : "Bekijk foto op volledige grootte");
+    link.setAttribute("aria-label", image.alt ? `View photo: ${image.alt}` : "View photo at full size");
+    link.lang = "en-GB";
     image.replaceWith(link);
     link.append(image);
     link.addEventListener("click", (event) => {
       if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
       fullImage.src = link.href;
-      fullImage.alt = image.alt || "Foto uit het Berggeit-archief";
+      fullImage.alt = image.alt || "Photo from the Berggeit archive";
       original.href = link.href;
       dialog.showModal();
       close.focus();

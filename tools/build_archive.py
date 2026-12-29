@@ -16,10 +16,10 @@ OLD_META = re.compile(
     re.IGNORECASE,
 )
 TOPBAR = (
-    '\n<nav class="archive-topbar" aria-label="Hoofdnavigatie">'
+    '\n<nav class="archive-topbar" lang="en-GB" aria-label="Main navigation">'
     '<a class="archive-brand" href="index.html">BERG<span>GEIT</span></a>'
-    '<div><a href="index.html#verhalen">Verhalen</a>'
-    '<a href="index.html#archief">Archief</a></div></nav>\n'
+    '<div><a href="index.html#verhalen">Stories</a>'
+    '<a href="index.html#archief">Archive</a></div></nav>\n'
 )
 
 
