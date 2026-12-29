@@ -28,6 +28,17 @@ class Page(HTMLParser):
 
 
 class ChennaiTests(unittest.TestCase):
+    def test_homepage_highlights_chennai_blogs(self):
+        home = (ROOT / "index.html").read_text(encoding="utf-8")
+        nav = home.split('<nav class="site-nav"', 1)[1].split("</nav>", 1)[0]
+        hero = home.split('<section class="hero"', 1)[1].split("</section>", 1)[0]
+        feature = home.split('<section class="chennai-feature"', 1)[1].split("</section>", 1)[0]
+        for area in (nav, hero, feature):
+            self.assertIn('href="chennai_index.htm"', area)
+        self.assertIn('src="mamma4.JPG"', feature)
+        self.assertTrue((ROOT / "mamma4.JPG").is_file())
+        self.assertLess(home.index('class="chennai-feature"'), home.index('id="archief"'))
+
     def test_navigation_and_footer_are_in_english(self):
         for filename in PAGES:
             with self.subTest(page=filename):
