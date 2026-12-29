@@ -224,6 +224,20 @@ class ChennaiTests(unittest.TestCase):
             [frame.get("src") for frame in page.frames],
         )
 
+    def test_akshay_fashion_week_entry_uses_replacement_video(self):
+        story = (ROOT / "chennai_2009.htm").read_text(encoding="utf-8")
+        section = story.split('<a name="CHENNAI_UNBUTTONED"></a>', 1)[1].split(
+            '<a name="CHENNAI_YEVANO"></a>', 1
+        )[0]
+        page = Page()
+        page.feed(section)
+        self.assertIn("https://www.youtube.com/watch?v=ytIm5z7T54g", page.urls)
+        self.assertIn(
+            "https://www.youtube-nocookie.com/embed/ytIm5z7T54g",
+            [frame.get("src") for frame in page.frames],
+        )
+        self.assertFalse(any("mYhytQIKjnY" in url for url in page.urls))
+
     def test_kalakshetra_section_embeds_dance_videos(self):
         story = (ROOT / "chennai_2009_2.htm").read_text(encoding="utf-8")
         section = story.split('<a name="CHENNAI_KALASHETRA"></a>', 1)[1].split(
