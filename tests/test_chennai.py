@@ -131,6 +131,14 @@ class ChennaiTests(unittest.TestCase):
         self.assertEqual(len(page.frames), 1)
         self.assertEqual(urlsplit(page.frames[0]["src"]).path, "/embed/4iYpF8XlLu4")
 
+    def test_eastern_body_book_cover_links_to_publisher(self):
+        index = (ROOT / "chennai_index.htm").read_text(encoding="utf-8")
+        self.assertIn(
+            '<a href="https://www.penguinrandomhouse.com/books/197177/'
+            'eastern-body-western-mind-by-anodea-judith/"><img src="eastern_body.jpg"',
+            index,
+        )
+
 
 if __name__ == "__main__":
     unittest.main()
