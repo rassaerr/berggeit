@@ -15,6 +15,7 @@ class Page(HTMLParser):
         self.anchors = set()
         self.urls = []
         self.frames = []
+        self.images = []
 
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
@@ -26,9 +27,25 @@ class Page(HTMLParser):
                 self.urls.append(attrs[key])
         if tag == "iframe":
             self.frames.append(attrs)
+        if tag == "img":
+            self.images.append(attrs)
 
 
 class ChennaiTests(unittest.TestCase):
+    def test_india_2000_has_photo_preview_and_full_album_link(self):
+        index = (ROOT / "chennai_index.htm").read_text(encoding="utf-8")
+        section = index.split('id="CHENNAI_2000"', 1)[1].split("</article>", 1)[0]
+        page = Page()
+        page.feed(section)
+        self.assertIn("https://photos.app.goo.gl/GKWRUbpKmZFHicZ96", page.urls)
+        self.assertGreaterEqual(len(page.images), 4)
+        for image in page.images:
+            with self.subTest(image=image.get("src")):
+                self.assertTrue(image.get("alt"))
+                self.assertEqual(image.get("loading"), "lazy")
+                self.assertTrue((ROOT / image["src"]).is_file())
+        self.assertNotIn("No photos, no videos", section)
+
     def test_building_entries_include_context_and_correct_egmore_architects(self):
         spring = (ROOT / "chennai_2009.htm").read_text(encoding="utf-8")
         autumn = (ROOT / "chennai_2009_2.htm").read_text(encoding="utf-8")
