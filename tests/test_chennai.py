@@ -50,8 +50,16 @@ class ChennaiTests(unittest.TestCase):
         self.assertNotIn("gehandicapten parias", story)
 
         later = (ROOT / "chennai_2009_2.htm").read_text(encoding="utf-8")
-        self.assertIn("persoonlijke ruimte en respect voor elkaars grenzen", later)
+        self.assertIn("personal space and respect for each other's boundaries", later)
         self.assertNotIn("Groot eergevoel ook wel die", later)
+
+    def test_autumn_2009_story_is_translated(self):
+        story = (ROOT / "chennai_2009_2.htm").read_text(encoding="utf-8")
+        self.assertIn('<html lang="en">', story)
+        self.assertIn("translated into English", story)
+        self.assertIn("Frederik starts the 2010 cycling season", story)
+        self.assertIn("dividing 3 bats among the young kids", story)
+        self.assertIn("Finishing time: 1 hour 34 minutes (21 km)", story)
 
     def test_existing_chennai_fragments_still_resolve(self):
         expected = {
