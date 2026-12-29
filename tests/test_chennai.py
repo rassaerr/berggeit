@@ -75,6 +75,19 @@ class ChennaiTests(unittest.TestCase):
         self.assertIn("https://www.youtube.com/playlist?list=PL04763FDA0280E3D3", page.urls)
         self.assertNotIn("https://www.youtube-nocookie.com/embed/dDW2Q8Lhb3Y", page.urls)
 
+    def test_frank_vandenbroucke_tribute(self):
+        story = (ROOT / "chennai_2009_2.htm").read_text(encoding="utf-8")
+        section = story.split('<a name="CHENNAI_VDB"></a>', 1)[1].split(
+            '<a name="CHENNAI_JAI_HO"></a>', 1
+        )[0]
+        page = Page()
+        page.feed(section)
+        self.assertIn(
+            "https://www.youtube-nocookie.com/embed/dR7xJpBkHxY",
+            [frame.get("src") for frame in page.frames],
+        )
+        self.assertIn("https://www.youtube.com/watch?v=dR7xJpBkHxY", page.urls)
+
     def test_existing_chennai_fragments_still_resolve(self):
         expected = {
             "chennai_index.htm": {"CHENNAI_2009_2", "CHENNAI_2009", "CHENNAI_2008", "CHENNAI_2001", "CHENNAI_2000"},
