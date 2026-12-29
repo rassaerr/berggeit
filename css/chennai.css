@@ -21,13 +21,11 @@
 }
 .chennai-nav a { font-size: 13px; font-weight: 700; text-decoration: none; }
 .chennai-nav a:hover { text-decoration: underline; text-underline-offset: 4px; }
-.chennai-notice { color: var(--muted); font-size: 14px; line-height: 1.6; }
 .chennai-overview { padding-block: 72px 100px; }
 .chennai-overview h2, .chennai-history h2 {
   font: 400 clamp(30px, 3vw, 42px)/1.15 var(--serif);
   letter-spacing: -.03em;
 }
-.chennai-overview > .chennai-notice { margin-bottom: 32px; }
 .chennai-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
 .chennai-card { display: flex; flex-direction: column; min-width: 0; padding: 26px; border: 1px solid var(--line); background: #fdfdf8; }
 .chennai-card .eyebrow { margin-bottom: 16px; }
@@ -55,7 +53,6 @@
 .chennai-article td, .chennai-article th { border: 1px solid #d3ddd2; }
 .chennai-article object { max-width: 100%; }
 .chennai-article br + br + br { display: none; }
-.chennai-article > .chennai-notice { margin: 0 0 34px; }
 .chennai-autumn iframe[src*="youtube"] {
   display: block;
   width: min(100%, 720px) !important;

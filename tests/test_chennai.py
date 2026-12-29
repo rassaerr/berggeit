@@ -36,11 +36,11 @@ class ChennaiTests(unittest.TestCase):
                 self.assertIn("STORIES FROM THE ROAD", text)
                 self.assertIn("Stories from the road · Since 1988", text)
 
-    def test_editorial_corrections_are_acknowledged(self):
+    def test_archive_notice_is_removed(self):
         for filename in PAGES:
             with self.subTest(page=filename):
                 text = (ROOT / filename).read_text(encoding="utf-8")
-                self.assertIn("lightly edited for spelling and respectful wording", text)
+                self.assertNotIn('class="chennai-notice"', text)
 
     def test_representative_corrections(self):
         story = (ROOT / "chennai.htm").read_text(encoding="utf-8")
@@ -56,7 +56,6 @@ class ChennaiTests(unittest.TestCase):
     def test_autumn_2009_story_is_translated(self):
         story = (ROOT / "chennai_2009_2.htm").read_text(encoding="utf-8")
         self.assertIn('<html lang="en">', story)
-        self.assertIn("translated into English", story)
         self.assertIn("Frederik starts the 2010 cycling season", story)
         self.assertIn("dividing 3 bats among the young kids", story)
         self.assertIn("Finishing time: 1 hour 34 minutes (21 km)", story)
@@ -123,6 +122,14 @@ class ChennaiTests(unittest.TestCase):
                 self.assertEqual(frame.get("loading"), "lazy", filename)
                 if "youtube" in urlsplit(frame.get("src", "")).netloc:
                     self.assertTrue(urlsplit(frame["src"]).path.startswith("/embed/"), filename)
+
+    def test_autumn_overview_has_replacement_video(self):
+        index = (ROOT / "chennai_index.htm").read_text(encoding="utf-8")
+        card = index.split('id="CHENNAI_2009_2"', 1)[1].split("</article>", 1)[0]
+        page = Page()
+        page.feed(card)
+        self.assertEqual(len(page.frames), 1)
+        self.assertEqual(urlsplit(page.frames[0]["src"]).path, "/embed/4iYpF8XlLu4")
 
 
 if __name__ == "__main__":
