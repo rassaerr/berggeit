@@ -150,28 +150,30 @@ class ChennaiTests(unittest.TestCase):
         for video in ("quaFKQ2OU1o", "dSgSwENFkss", "6kik0_ZvXDI"):
             self.assertNotIn(f"https://www.youtube.com/embed/{video}", page.urls)
 
-    def test_spring_playlists_have_visible_labels_and_matching_links(self):
-        story = (ROOT / "chennai_2009.htm").read_text(encoding="utf-8")
-        page = Page()
-        page.feed(story)
-        playlist_frames = [
-            frame for frame in page.frames
-            if urlsplit(frame.get("src", "")).path == "/embed/videoseries"
-        ]
-        blocks = re.findall(
-            r'<div class="chennai-playlist">.*?</iframe>\s*</div>', story, re.DOTALL
-        )
-        self.assertEqual(len(blocks), len(playlist_frames))
-        self.assertGreater(len(blocks), 0)
-        for block in blocks:
-            with self.subTest(block=block):
-                group = Page()
-                group.feed(block)
-                self.assertEqual(len(group.frames), 1)
-                playlist = parse_qs(urlsplit(group.frames[0]["src"]).query)["list"][0]
-                self.assertIn("Video playlist:", block)
-                self.assertIn("See all videos on YouTube", block)
-                self.assertIn(f"https://www.youtube.com/playlist?list={playlist}", group.urls)
+    def test_2009_playlists_have_visible_labels_and_matching_links(self):
+        for filename in ("chennai_2009.htm", "chennai_2009_2.htm"):
+            story = (ROOT / filename).read_text(encoding="utf-8")
+            page = Page()
+            page.feed(story)
+            playlist_frames = [
+                frame for frame in page.frames
+                if urlsplit(frame.get("src", "")).path == "/embed/videoseries"
+            ]
+            blocks = re.findall(
+                r'<div class="chennai-playlist">.*?</iframe>\s*</div>', story, re.DOTALL
+            )
+            with self.subTest(page=filename):
+                self.assertEqual(len(blocks), len(playlist_frames))
+                self.assertGreater(len(blocks), 0)
+            for block in blocks:
+                with self.subTest(page=filename, block=block):
+                    group = Page()
+                    group.feed(block)
+                    self.assertEqual(len(group.frames), 1)
+                    playlist = parse_qs(urlsplit(group.frames[0]["src"]).query)["list"][0]
+                    self.assertIn("Video playlist:", block)
+                    self.assertIn("See all videos on YouTube", block)
+                    self.assertIn(f"https://www.youtube.com/playlist?list={playlist}", group.urls)
 
     def test_chennai_playlists_are_available_in_relevant_sections(self):
         story = (ROOT / "chennai_2009.htm").read_text(encoding="utf-8")
