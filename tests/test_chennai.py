@@ -28,6 +28,23 @@ class Page(HTMLParser):
 
 
 class ChennaiTests(unittest.TestCase):
+    def test_building_entries_include_context_and_correct_egmore_architects(self):
+        spring = (ROOT / "chennai_2009.htm").read_text(encoding="utf-8")
+        autumn = (ROOT / "chennai_2009_2.htm").read_text(encoding="utf-8")
+        for text, anchor, detail in (
+            (spring, "CHENNAI_BHARAT_ASSURANCE_BUILDING", "Kardyl Building"),
+            (spring, "CHENNAI_STUDENTS_HOME", "students of limited means"),
+            (spring, "CHENNAI_RAMAKRISHNA", "several religious traditions"),
+            (autumn, "CHENNAI_CENTRAL_STATION", "opened in 1873"),
+            (autumn, "CHENNAI_RAJAJI_SALAI", "formerly First Line Beach"),
+            (autumn, "CHENNAI_GENERAL_POST_OFFICE", "opened in 1884"),
+            (autumn, "CHENNAI_VICTORIA_HALL", "former town hall"),
+            (autumn, "CHENNAI_EGMORE", "Henry Irwin and E. C. Bird"),
+        ):
+            with self.subTest(entry=anchor):
+                section = text.split(f'<a name="{anchor}"></a>', 1)[1].split("<h2", 2)[1]
+                self.assertIn(detail, section)
+
     def test_homepage_highlights_chennai_blogs(self):
         home = (ROOT / "index.html").read_text(encoding="utf-8")
         nav = home.split('<nav class="site-nav"', 1)[1].split("</nav>", 1)[0]
@@ -166,6 +183,18 @@ class ChennaiTests(unittest.TestCase):
             "https://www.youtube-nocookie.com/embed/jDFRPVNJPpA",
             [frame.get("src") for frame in page.frames],
         )
+
+    def test_kalakshetra_section_embeds_dance_videos(self):
+        story = (ROOT / "chennai_2009_2.htm").read_text(encoding="utf-8")
+        section = story.split('<a name="CHENNAI_KALASHETRA"></a>', 1)[1].split(
+            '<a name="CHENNAI_MAMALLAPURAM"></a>', 1
+        )[0]
+        page = Page()
+        page.feed(section)
+        paths = [urlsplit(frame["src"]).path for frame in page.frames]
+        for video in ("TdBQ1Est1PA", "rITvpo2cdNk", "KQIvlCv1iQM"):
+            with self.subTest(video=video):
+                self.assertEqual(paths.count(f"/embed/{video}"), 1)
 
     def test_prem_joshua_section_has_available_replacement_video(self):
         story = (ROOT / "chennai_2009_2.htm").read_text(encoding="utf-8")
