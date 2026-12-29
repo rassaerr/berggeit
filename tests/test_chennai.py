@@ -28,6 +28,31 @@ class Page(HTMLParser):
 
 
 class ChennaiTests(unittest.TestCase):
+    def test_navigation_and_footer_are_in_english(self):
+        for filename in PAGES:
+            with self.subTest(page=filename):
+                text = (ROOT / filename).read_text(encoding="utf-8")
+                self.assertIn('href="index.html#archief">Archive</a>', text)
+                self.assertIn("STORIES FROM THE ROAD", text)
+                self.assertIn("Stories from the road · Since 1988", text)
+
+    def test_editorial_corrections_are_acknowledged(self):
+        for filename in PAGES:
+            with self.subTest(page=filename):
+                text = (ROOT / filename).read_text(encoding="utf-8")
+                self.assertIn("lightly edited for spelling and respectful wording", text)
+
+    def test_representative_corrections(self):
+        story = (ROOT / "chennai.htm").read_text(encoding="utf-8")
+        self.assertIn("het ontbijt deugt niet", story)
+        self.assertIn("Gewoonten verschillen natuurlijk van persoon tot persoon", story)
+        self.assertNotRegex(story, r"Indi[eë]rs kunnen niet zwemmen")
+        self.assertNotIn("gehandicapten parias", story)
+
+        later = (ROOT / "chennai_2009_2.htm").read_text(encoding="utf-8")
+        self.assertIn("persoonlijke ruimte en respect voor elkaars grenzen", later)
+        self.assertNotIn("Groot eergevoel ook wel die", later)
+
     def test_existing_chennai_fragments_still_resolve(self):
         expected = {
             "chennai_index.htm": {"CHENNAI_2009_2", "CHENNAI_2009", "CHENNAI_2008", "CHENNAI_2001", "CHENNAI_2000"},
