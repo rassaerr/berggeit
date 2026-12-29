@@ -104,6 +104,41 @@ class ChennaiTests(unittest.TestCase):
             [frame.get("src") for frame in page.frames],
         )
 
+    def test_parthasarathy_temple_section_embeds_video(self):
+        story = (ROOT / "chennai_2009.htm").read_text(encoding="utf-8")
+        section = story.split('<a name="CHENNAI_PARTHASARATHY"></a>', 1)[1].split(
+            '<a name="CHENNAI_MARKET"></a>', 1
+        )[0]
+        page = Page()
+        page.feed(section)
+        self.assertIn(
+            "https://www.youtube-nocookie.com/embed/O_3SE_KS-I4",
+            [frame.get("src") for frame in page.frames],
+        )
+
+    def test_chennai_playlists_are_available_in_relevant_sections(self):
+        story = (ROOT / "chennai_2009.htm").read_text(encoding="utf-8")
+        index = (ROOT / "chennai_index.htm").read_text(encoding="utf-8")
+        sections = (
+            (story.split('<a name="CHENNAI_MARKET"></a>', 1)[1].split(
+                '<a name="CHENNAI_BHARAT_ASSURANCE_BUILDING"></a>', 1
+            )[0], "PLAD88F1277B168D45"),
+            (story.split('<a name="T_NAGAR"></a>', 1)[1].split("<h2", 1)[1].split(
+                "<h2", 1
+            )[0], "PL6EF37A05364CA410"),
+            (index.split('id="CHENNAI_2009"', 1)[1].split("</article>", 1)[0],
+             "PL897D7D2936C6A590"),
+        )
+        for section, playlist in sections:
+            with self.subTest(playlist=playlist):
+                page = Page()
+                page.feed(section)
+                self.assertIn(
+                    f"https://www.youtube-nocookie.com/embed/videoseries?list={playlist}",
+                    [frame.get("src") for frame in page.frames],
+                )
+                self.assertIn(f"https://www.youtube.com/playlist?list={playlist}", page.urls)
+
     def test_half_marathon_section_embeds_race_videos(self):
         story = (ROOT / "chennai_2009_2.htm").read_text(encoding="utf-8")
         section = story.split('<a name="CHENNAI_MARATHON_DAY"></a>', 1)[1].split(
@@ -119,6 +154,32 @@ class ChennaiTests(unittest.TestCase):
             "https://www.youtube-nocookie.com/embed/uC5xqJlGrCY",
             [frame.get("src") for frame in page.frames],
         )
+
+    def test_nagala_trek_section_embeds_video(self):
+        story = (ROOT / "chennai_2009.htm").read_text(encoding="utf-8")
+        section = story.split('<a name="CHENNAI_NAGALA17"></a>', 1)[1].split(
+            '<a name="CHENNAI_HOLE"></a>', 1
+        )[0]
+        page = Page()
+        page.feed(section)
+        self.assertIn(
+            "https://www.youtube-nocookie.com/embed/jDFRPVNJPpA",
+            [frame.get("src") for frame in page.frames],
+        )
+
+    def test_prem_joshua_section_has_available_replacement_video(self):
+        story = (ROOT / "chennai_2009_2.htm").read_text(encoding="utf-8")
+        section = story.split('<a name="CHENNAI_PREM_JOSHUA"></a>', 1)[1].split(
+            '<a name="CHENNAI_MARATHON_DAY"></a>', 1
+        )[0]
+        page = Page()
+        page.feed(section)
+        self.assertIn(
+            "https://www.youtube-nocookie.com/embed/UzVY1AIMI78",
+            [frame.get("src") for frame in page.frames],
+        )
+        self.assertIn("https://www.youtube.com/watch?v=UzVY1AIMI78", page.urls)
+        self.assertNotIn("https://www.youtube-nocookie.com/embed/92R9AM96AX4", page.urls)
 
     def test_2008_diary_uses_existing_photo_and_replacement_videos(self):
         story = (ROOT / "chennai.htm").read_text(encoding="utf-8")
