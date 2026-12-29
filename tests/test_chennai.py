@@ -46,6 +46,23 @@ class ChennaiTests(unittest.TestCase):
                 self.assertTrue((ROOT / image["src"]).is_file())
         self.assertNotIn("No photos, no videos", section)
 
+    def test_nagala_trek_has_photo_preview_and_full_album_link(self):
+        story = (ROOT / "chennai_2009.htm").read_text(encoding="utf-8")
+        section = story.split('<a name="CHENNAI_NAGALA17"></a>', 1)[1].split(
+            '<a name="CHENNAI_HOLE"></a>', 1
+        )[0]
+        gallery = section.split('<div class="chennai-photo-grid"', 1)[1].split("</div>", 1)[0]
+        page = Page()
+        page.feed(gallery)
+        self.assertIn("https://photos.app.goo.gl/UAvaT1iAy1yuukqW8", section)
+        self.assertGreaterEqual(len(page.images), 4)
+        for image in page.images:
+            with self.subTest(image=image.get("src")):
+                self.assertTrue(image.get("alt"))
+                self.assertEqual(image.get("loading"), "lazy")
+                self.assertTrue((ROOT / image["src"]).is_file())
+        self.assertNotIn("Flickr photo album (link removed)", section)
+
     def test_building_entries_include_context_and_correct_egmore_architects(self):
         spring = (ROOT / "chennai_2009.htm").read_text(encoding="utf-8")
         autumn = (ROOT / "chennai_2009_2.htm").read_text(encoding="utf-8")

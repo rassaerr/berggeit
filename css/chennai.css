@@ -44,7 +44,8 @@
 .chennai-history img { width: auto; max-height: 220px; margin: 20px 0; }
 .chennai-photo-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 24px 0; }
 .chennai-photo-grid a { display: block; min-width: 0; background: #e9eee4; }
-.chennai-history .chennai-photo-grid img { width: 100%; height: auto; max-height: none; aspect-ratio: 4 / 3; margin: 0; object-fit: contain; }
+.chennai-history .chennai-photo-grid img,
+.chennai-article .chennai-photo-grid img { width: 100%; height: auto; max-height: none; aspect-ratio: 4 / 3; margin: 0; object-fit: contain; }
 .chennai-content { padding-top: 44px; }
 .chennai-article { line-height: 1.8; overflow-wrap: anywhere; }
 .chennai-article pre { white-space: pre-wrap; overflow-wrap: anywhere; }
