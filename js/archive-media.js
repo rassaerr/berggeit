@@ -40,7 +40,16 @@
   const followStory = () => {
     stopFollowingStory();
     if (!location.hash) return;
-    const target = document.getElementById(location.hash.slice(1));
+    const fragment = location.hash.slice(1);
+    let target = document.getElementById(fragment);
+    if (!target && main.classList.contains("chennai-article")) {
+      const anchor = [...document.getElementsByName(fragment)].find((element) => main.contains(element));
+      if (anchor) {
+        target = [...main.querySelectorAll("h2")].find((heading) =>
+          anchor.compareDocumentPosition(heading) & Node.DOCUMENT_POSITION_FOLLOWING
+        );
+      }
+    }
     if (!target || target.tagName !== "H2" || !main.contains(target)) return;
 
     const controller = new AbortController();

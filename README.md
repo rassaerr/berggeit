@@ -25,6 +25,8 @@ Het script voegt ontbrekende verhaalankers toe en werkt `data/archive.json` bij.
 
 Fotogalerijen tonen foto's volledig en in hun oorspronkelijke verhoudingen; selecteer een foto om het originele beeld groter te bekijken. Met JavaScript uit blijven de foto's zichtbaar en de video's responsief; de fotoweergave en de oorspronkelijke videoverhoudingen worden met JavaScript verbeterd. Bestaande fotolinks en Strava-embeds blijven ongewijzigd.
 
+De Chennai-verhalen staan op hun oorspronkelijke adressen en zijn bereikbaar via `chennai_index.htm`. De oorspronkelijke tekst en lokale afbeeldingen blijven bewaard; Flickr-foto's en albumlinks zijn verwijderd. Externe video's blijven afhankelijk van YouTube.
+
 ## Publiceren met GitHub Pages
 
 1. Maak een lege GitHub-repository. Controleer vóór de eerste push de inhoud en de rechten op foto's, video's en andere materialen.

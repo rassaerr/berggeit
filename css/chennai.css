@@ -1,0 +1,63 @@
+.chennai-hero {
+  padding: 78px 0 70px;
+  background: var(--deep);
+  color: #eef2e8;
+}
+.chennai-hero .eyebrow { color: #d7e3a8; }
+.chennai-hero h1 {
+  max-width: 850px;
+  margin: 0 0 20px;
+  font: 400 clamp(48px, 7vw, 88px)/1 var(--serif);
+  letter-spacing: -.05em;
+}
+.chennai-hero h1 em { color: #d7e3a8; font-weight: 400; }
+.chennai-hero p:last-child { max-width: 620px; margin: 0; color: #e0eadc; line-height: 1.7; }
+.chennai-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 26px;
+  padding-block: 20px;
+  border-bottom: 1px solid var(--line);
+}
+.chennai-nav a { font-size: 13px; font-weight: 700; text-decoration: none; }
+.chennai-nav a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.chennai-notice { color: var(--muted); font-size: 14px; line-height: 1.6; }
+.chennai-overview { padding-block: 72px 100px; }
+.chennai-overview h2, .chennai-history h2 {
+  font: 400 clamp(30px, 3vw, 42px)/1.15 var(--serif);
+  letter-spacing: -.03em;
+}
+.chennai-overview > .chennai-notice { margin-bottom: 32px; }
+.chennai-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+.chennai-card { display: flex; flex-direction: column; min-width: 0; padding: 26px; border: 1px solid var(--line); background: #fdfdf8; }
+.chennai-card .eyebrow { margin-bottom: 16px; }
+.chennai-card h2 { margin: 0 0 16px; }
+.chennai-card h2 a { text-decoration: none; }
+.chennai-card h2 a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.chennai-card blockquote { margin: 0 0 18px; color: #52635a; font: italic 19px/1.5 var(--serif); }
+.chennai-card p { color: var(--muted); font-size: 14px; line-height: 1.7; }
+.chennai-card > p:last-of-type { margin-bottom: 20px; }
+.chennai-card > .chennai-video { margin-top: auto; }
+.chennai-card > .story-link { align-self: flex-start; }
+.chennai-video { display: block; width: 100%; aspect-ratio: 16 / 9; margin: 20px 0; border: 0; }
+.chennai-history { margin-top: 70px; padding-top: 38px; border-top: 1px solid var(--line); }
+.chennai-history article { max-width: 760px; margin-top: 42px; }
+.chennai-history p { line-height: 1.8; }
+.chennai-history img { width: auto; max-height: 220px; margin: 20px 0; }
+.chennai-content { padding-top: 44px; }
+.chennai-article { line-height: 1.8; overflow-wrap: anywhere; }
+.chennai-article pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+.chennai-article h2 { clear: both; }
+.chennai-article h2 img { display: inline-block; max-height: 1em; width: auto; margin: 0 .25em 0 0; vertical-align: baseline; }
+.chennai-article img { max-width: 100%; height: auto; }
+.chennai-article table[align="left"], .chennai-article table[align="right"] { float: none; }
+.chennai-article table { border-collapse: collapse; }
+.chennai-article td, .chennai-article th { border: 1px solid #d3ddd2; }
+.chennai-article object { max-width: 100%; }
+.chennai-article br + br + br { display: none; }
+.chennai-article > .chennai-notice { margin: 0 0 34px; }
+@media (max-width: 800px) {
+  .chennai-cards { grid-template-columns: 1fr; }
+  .chennai-hero { padding-block: 58px; }
+  .chennai-overview { padding-block: 50px 70px; }
+}
