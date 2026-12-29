@@ -179,6 +179,14 @@ class ChennaiTests(unittest.TestCase):
             index,
         )
 
+    def test_chennai_trekkers_links_point_to_club_page(self):
+        for filename in ("chennai_index.htm", "chennai_2009.htm", "fashion.htm"):
+            with self.subTest(page=filename):
+                page = Page()
+                page.feed((ROOT / filename).read_text(encoding="utf-8"))
+                self.assertIn("https://www.strava.com/clubs/chennaitrekkingclub", page.urls)
+                self.assertFalse(any("chennaitrekkers.org" in url for url in page.urls))
+
 
 if __name__ == "__main__":
     unittest.main()
